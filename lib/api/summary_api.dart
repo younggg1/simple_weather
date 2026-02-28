@@ -4,8 +4,8 @@ import '../model/minutely_model.dart';
 
 /// 分钟级降水预报 API
 class SummaryApi {
-  static const String _baseUrl = 'https://pe6hexvux2.re.qweatherapi.com';
-  static const String _apiKey = '65e737a4bc11457994029b46ac6d703e';
+  static const String _baseUrl = '你的请求地址';
+  static const String _apiKey = '你的apiKey';
 
   /// 获取分钟级降水预报
   /// [location] 格式: "经度,纬度" 例如 "116.41,39.92"

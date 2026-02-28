@@ -184,7 +184,7 @@ class _HomePageState extends State<HomePage>
       _buildMinutelyCard(context, wp),
       // 详情卡片网格
       _buildDetailCards(context, today, sp),
-      // 3日天气预报
+      // 15日天气预报
       _buildForecastSection(context, wp, sp),
     ];
   }
@@ -458,7 +458,7 @@ class _HomePageState extends State<HomePage>
     );
   }
 
-  /// 3日天气预报
+  /// 15日天气预报
   Widget _buildForecastSection(
     BuildContext context,
     WeatherProvider wp,
@@ -622,40 +622,6 @@ class _PrecipChartPainter extends CustomPainter {
       );
       startX += dashWidth + dashSpace;
     }
-  }
-
-  /// 数据来源
-  Widget _buildDataSource(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: context.cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: context.cardBorderColor, width: 0.5),
-      ),
-      child: Column(
-        children: [
-          Text(
-            '数据来源',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: context.primaryTextColor,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '天气数据由 QWeather API(和风天气) 提供。',
-            style: TextStyle(fontSize: 12, color: context.subtitleColor),
-          ),
-          Text(
-            '信息每小时更新。',
-            style: TextStyle(fontSize: 12, color: context.subtitleColor),
-          ),
-        ],
-      ),
-    );
   }
 
   @override

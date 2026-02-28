@@ -4,8 +4,8 @@ import '../model/city_model.dart';
 
 /// 城市查询 API
 class CityApi {
-  static const String _baseUrl = 'https://pe6hexvux2.re.qweatherapi.com';
-  static const String _apiKey = '65e737a4bc11457994029b46ac6d703e';
+  static const String _baseUrl = '你的请求地址';
+  static const String _apiKey = '你的apiKey';
 
   /// 获取热门城市列表
   static Future<CityResponse> getTopCities({int number = 5}) async {

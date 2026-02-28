@@ -123,7 +123,7 @@ class SettingsPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'WEATHER PULSE',
+                      'SIMPLE WEATHER',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,

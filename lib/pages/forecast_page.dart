@@ -532,7 +532,7 @@ class _ForecastPageState extends State<ForecastPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            '天气数据由 QWeather API 提供。',
+            '天气数据由 QWeather API(和风天气) 提供。',
             style: TextStyle(fontSize: 12, color: context.subtitleColor),
           ),
           Text(

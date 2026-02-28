@@ -77,7 +77,7 @@ class WeatherProvider extends ChangeNotifier {
 
     try {
       // 获取天气数据
-      _weatherData = await WeatherApi.getWeather3d(_currentCity!.id);
+      _weatherData = await WeatherApi.getWeather15d(_currentCity!.id);
       _cityWeatherCache[_currentCity!.id] = _weatherData!;
 
       // 获取分钟级降水
@@ -105,7 +105,7 @@ class WeatherProvider extends ChangeNotifier {
 
     // 获取该城市的天气数据
     try {
-      final weather = await WeatherApi.getWeather3d(city.id);
+      final weather = await WeatherApi.getWeather15d(city.id);
       _cityWeatherCache[city.id] = weather;
     } catch (e) {
       // 忽略
@@ -133,7 +133,7 @@ class WeatherProvider extends ChangeNotifier {
     for (final city in _savedCities) {
       if (!_cityWeatherCache.containsKey(city.id)) {
         try {
-          final weather = await WeatherApi.getWeather3d(city.id);
+          final weather = await WeatherApi.getWeather15d(city.id);
           _cityWeatherCache[city.id] = weather;
         } catch (e) {
           // 忽略单个城市的错误

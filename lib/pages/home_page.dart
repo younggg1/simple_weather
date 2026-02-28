@@ -51,6 +51,7 @@ class _HomePageState extends State<HomePage>
                     children: [
                       _buildHeader(context, wp, sp),
                       _buildSearchBar(context),
+
                       if (wp.weatherData != null &&
                           wp.weatherData!.daily.isNotEmpty)
                         ..._buildWeatherContent(context, wp, sp),
@@ -95,7 +96,7 @@ class _HomePageState extends State<HomePage>
         children: [
           // 左侧菜单按钮 → 跳转到城市管理
           IconButton(
-            onPressed: () => Navigator.pushNamed(context, '/cities'),
+            onPressed: () => Navigator.pushNamed(context, '/settings'),
             icon: Icon(Icons.menu, color: context.primaryTextColor),
           ),
           // 中间城市名和更新时间
@@ -268,7 +269,7 @@ class _HomePageState extends State<HomePage>
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      '分钟级降水',
+                      '降水预测',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -621,6 +622,40 @@ class _PrecipChartPainter extends CustomPainter {
       );
       startX += dashWidth + dashSpace;
     }
+  }
+
+  /// 数据来源
+  Widget _buildDataSource(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: context.cardColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: context.cardBorderColor, width: 0.5),
+      ),
+      child: Column(
+        children: [
+          Text(
+            '数据来源',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: context.primaryTextColor,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '天气数据由 QWeather API(和风天气) 提供。',
+            style: TextStyle(fontSize: 12, color: context.subtitleColor),
+          ),
+          Text(
+            '信息每小时更新。',
+            style: TextStyle(fontSize: 12, color: context.subtitleColor),
+          ),
+        ],
+      ),
+    );
   }
 
   @override

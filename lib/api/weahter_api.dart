@@ -4,12 +4,12 @@ import '../model/weather_model.dart';
 
 /// 天气查询 API
 class WeatherApi {
-  static const String _baseUrl = 'https://pe6hexvux2.re.qweatherapi.com';
-  static const String _apiKey = '65e737a4bc11457994029b46ac6d703e';
+  static const String _baseUrl = '你的请求地址';
+  static const String _apiKey = '你的apiKey';
 
-  /// 获取3天天气预报
-  static Future<WeatherResponse> getWeather3d(String locationId) async {
-    final url = Uri.parse('$_baseUrl/v7/weather/3d?location=$locationId');
+  /// 获取7天天气预报
+  static Future<WeatherResponse> getWeather15d(String locationId) async {
+    final url = Uri.parse('$_baseUrl/v7/weather/15d?location=$locationId');
     final response = await http.get(url, headers: {'X-QW-Api-Key': _apiKey});
 
     if (response.statusCode == 200) {
